@@ -82,13 +82,22 @@ in
     # The discord layout's catgirl avatars and its icons (Lucide, Simple Icons):
     # fetched at build time, not kept in this (public) repo. Credits in
     # herdr-app/avatars.nix and herdr-app/icons.nix.
-    extraFiles = import ./herdr-app/avatars.nix { inherit pkgs; } // import ./herdr-app/icons.nix { inherit pkgs; };
+    extraFiles = import ./herdr-app/avatars.nix { inherit pkgs; } // import ./herdr-app/icons.nix { inherit pkgs; } // {
+      # Discord's message ping for "agent finished", from Discord's own CDN
+      # (not ours to redistribute, so fetched rather than committed).
+      "sounds/discord-message.mp3" = pkgs.fetchurl {
+        url = "https://discord.com/assets/dd920c06a01e5bb8b09678581e29d56f.mp3";
+        hash = "sha256-Ma0Egu7ndwWXuKpyOoD9BBreCwdmebEik2ZPHxd3IRs=";
+      };
+    };
     # GUI keys: Herdr's GUI defaults plus the TUI bindings above, with the
     # prefix written as a "ctrl-a <key>" sequence. Edit herdr-app/keys.json
     # here; the app's copy is a read-only link.
     keys = ./herdr-app/keys.json;
     settings = {
       telemetry = false;
+      # Relative to ~/.config/herdr-app; "blocked" keeps the bundled sound.
+      sounds = { enabled = true; done = "sounds/discord-message.mp3"; };
       appearance = "light";
       theme = { light = "autumn-light"; dark = "autumn-dark"; };
       font = "Cascadia Mono NF";
