@@ -115,6 +115,15 @@ All 4 hosts import `inputs.home-manager.nixosModules.default` and
   repo: `herdr-app/avatars.nix` (catgirl avatars and the profile-card GIFs,
   split into frames) and `herdr-app/icons.nix` (Lucide and Simple Icons).
 
+- **Remote builds**: `modules/nixos/distributed-builds.nix` (imported on
+  ryzen_rtx) offloads Nix builds to framework_desktop, which imports
+  `modules/nixos/nix-builder.nix` (makes `dylandy` a trusted user). The
+  nix-daemon connects as root over Tailscale SSH to `dylandy@100.121.118.113`
+  (an IP, since `--accept-dns=false` leaves MagicDNS names unresolved), with
+  the Tailscale SSH host key pinned via `publicHostKey`. Access is decided by
+  the tailnet ACL, not SSH keys; it must use `"accept"` for this host pair,
+  because a `"check"` re-auth prompt makes offloaded builds hang.
+
 - **Lock screen / idle**: `modules/home-manager/hyprlock.nix` (imported on
   ryzen_rtx) styles hyprlock around `~/Pictures/lockscreen.png` and runs
   hypridle: lock after 10 min, monitors off after 11 min (60 s once locked),

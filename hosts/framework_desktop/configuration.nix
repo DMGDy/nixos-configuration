@@ -22,6 +22,7 @@
     ../../modules/nixos/avahi.nix
     ../../modules/nixos/ollama.nix
     ../../modules/nixos/tomcat.nix
+    ../../modules/nixos/nix-builder.nix
   ];
 
   systemd.tmpfiles.rules = 
