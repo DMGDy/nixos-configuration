@@ -3,20 +3,32 @@
 
 {
   imports = [
+    inputs.nixvim.homeModules.nixvim
     inputs.stylix.homeModules.stylix
     ./../../modules/home-manager/fuzzel.nix
     ./../../modules/home-manager/hyprland.nix
     ./../../modules/home-manager/xdg-apps.nix
     ./../../modules/home-manager/epic-bar.nix
+    ../../modules/home-manager/nixvim.nix
     ../../modules/home-manager/stylix.nix
 #    ../../modules/home-manager/eww.nix
     ../../modules/home-manager/tmux.nix
     ../../modules/home-manager/herdr.nix
+    ../../modules/home-manager/hyprlock.nix
     ../../modules/home-manager/ghostty.nix
     ../../modules/home-manager/kitty.nix
   ];
 
   stylix.enable = true;
+
+  # The built-in panel is the primary display (the lain lock screen draws
+  # its typing log and status there). Check `hyprctl monitors` if it differs.
+  hyprland.monitors.primary = "eDP-1";
+
+  # Animated Copland OS lock screen (Serial Experiments Lain). Run
+  # modules/home-manager/hyprlock/lain-assets.sh once for the show's frame.
+  hyprlock.style = "lain";
+
   home.username = username;
   home.homeDirectory = "/home/${username}";
   home.preferXdgDirectories = true;
@@ -24,6 +36,8 @@
     [
       "$HOME/.cargo/bin/"
       "$HOME/Scripts/"
+      # Installer-managed tools (herdr-app, hc, codex).
+      "$HOME/.local/bin"
     ];
 
   xdg = {

@@ -2,7 +2,7 @@
 # your system. Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
-{ config, lib, pkgs, inputs, ... }:
+{ config, lib, pkgs, inputs, options, ... }:
 
 {
   imports =
@@ -19,6 +19,10 @@
       ../../modules/nixos/nginx.nix
       ../../modules/nixos/python.nix
       ../../modules/nixos/avahi.nix
+      ../../modules/nixos/docker.nix
+      ../../modules/nixos/tailscale.nix
+      ../../modules/nixos/embedded.nix
+      ../../modules/nixos/distributed-builds.nix
     ];
 
   boot.loader = {
@@ -38,6 +42,19 @@
   boot.kernelPackages = pkgs.linuxPackages_6_12;
 
   services.logind.settings.Login.HandleLidSwitch = "hibernate";
+
+  # Run unpatched prebuilt binaries; the extra libraries are for the Herdr
+  # desktop app in ~/.local/share/herdr-app.
+  programs.nix-ld = {
+    enable = true;
+    libraries = options.programs.nix-ld.libraries.default ++ (with pkgs; [
+      libxcb
+      libxkbcommon
+      vulkan-loader
+      wayland
+      libGL
+    ]);
+  };
 
   services.gnome.gnome-keyring.enable = true;
   nix.settings = {
@@ -121,6 +138,9 @@
      python312Packages.anyqt
      calibre
      ghostty
+     pwvucontrol
+     teleport
+     prismlauncher
    ];
 
   programs.hyprland = {
