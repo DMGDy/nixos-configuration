@@ -22,6 +22,7 @@
       ../../modules/nixos/tailscale.nix
       ../../modules/nixos/embedded.nix
       ../../modules/nixos/distributed-builds.nix
+      ../../modules/nixos/nix-builder.nix
     ];
 
   # RTX 2070 Super (Turing) uses the stable driver, not legacy_470, with
