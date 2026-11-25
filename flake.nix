@@ -25,6 +25,11 @@
       url = "github:DMGDy/herdr-layouts";
       flake = false;
     };
+    # Digilent WaveForms + Adept runtime (Analog Discovery 2)
+    waveforms = {
+      url = "github:liff/waveforms-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
   outputs = { self, nixpkgs, ... }@inputs: 
   let 

@@ -42,6 +42,8 @@ modules/
 - `stylix` — theming
 - `nixvim` — Neovim configured in Nix
 - `nix-environments`, `epic-bar-rs` (author's own status bar)
+- `waveforms` — [liff/waveforms-flake](https://github.com/liff/waveforms-flake)
+  (Digilent WaveForms/Adept), follows nixpkgs; used by `modules/nixos/embedded.nix`
 
 All 4 hosts import `inputs.home-manager.nixosModules.default` and
 `inputs.nixvim.nixosModules.nixvim`; GPU-specific hosts additionally pull in
@@ -114,6 +116,17 @@ All 4 hosts import `inputs.home-manager.nixosModules.default` and
   that fetches them at build time via `extraFiles`, never as files in either
   repo: `herdr-app/avatars.nix` (catgirl avatars and the profile-card GIFs,
   split into frames) and `herdr-app/icons.nix` (Lucide and Simple Icons).
+
+- **Embedded dev**: `modules/nixos/embedded.nix` (imported on ryzen_rtx) adds
+  `dialout`/`plugdev` for dev-board serial ports and imports the waveforms
+  module (GUI, `dwfcmd`, SDK `libdwf`, Digilent udev rules for the Analog
+  Discovery 2). It overlays `adept2-runtime` with two pieces the flake's
+  package omits from the .deb: `dftdrvdtch`, which its udev rule calls (the
+  udev-rules check fails the build without it), and the `adept/data` dir plus
+  `DigilentDataPath` (without them DPCOMM init fails with ERC 3090 and no
+  device enumerates). Drop the overlay once upstream ships both. Zephyr work
+  lives in `~/zephyrproject` and AD2 SDK scripting in `~/ad2`, each with its
+  own dev-shell flake, not in this repo.
 
 - **Remote builds**: `modules/nixos/distributed-builds.nix` (imported on
   ryzen_rtx) offloads Nix builds to framework_desktop, which imports
