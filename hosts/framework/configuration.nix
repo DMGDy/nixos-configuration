@@ -40,7 +40,9 @@
 
   boot.kernelParams = [ "nvme_core.default_ps_max_latency_us=0" ];
   boot.kernelPackages = pkgs.linuxPackages_6_12;
+  boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
 
+<<<<<<< HEAD
   services.logind.settings.Login.HandleLidSwitch = "hibernate";
 
   # Run unpatched prebuilt binaries; the extra libraries are for the Herdr
@@ -54,6 +56,10 @@
       wayland
       libGL
     ]);
+  services.logind = {
+    settings.Login = {
+      HandleLidSwitch = "hibernate";
+    };
   };
 
   services.gnome.gnome-keyring.enable = true;
@@ -130,6 +136,7 @@
      jdk
      ant
      noisetorch
+     jmtpfs
      android-tools
      tor-browser
      raylib
