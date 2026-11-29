@@ -50,7 +50,8 @@ in
         switch_workspace = "prefix+shift+1..9";
         next_workspace = "prefix+)";
         previous_workspace = "prefix+(";
-        # Agents across all workspaces; numbers follow the sidebar agent list.
+        # Agents across all workspaces. No focus_agent (prefix+alt+1..9):
+        # Hyprland's ALT modifier grabs Alt+1..9 before Herdr sees it.
         next_agent = "prefix+shift+j";
         previous_agent = "prefix+shift+k";
         settings = "prefix+shift+s";
@@ -59,10 +60,6 @@ in
         detach = [ "prefix+d" "prefix+q" ];
         zoom = "prefix+z";
         copy_mode = "prefix+[";
-      } // lib.optionalAttrs ((config.hyprland.modifier or "ALT") != "ALT") {
-        # Alt+1..9 is only free when Hyprland's modifier isn't ALT; on ALT
-        # hosts Hyprland grabs it for workspace switching before Herdr sees it.
-        focus_agent = "prefix+alt+1..9";
       };
     };
   };

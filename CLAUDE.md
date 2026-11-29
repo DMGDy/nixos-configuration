@@ -86,9 +86,8 @@ All 4 hosts import `inputs.home-manager.nixosModules.default` and
   last-focused-pane action (across tabs/workspaces), not tmux's distinct
   previous-session/last-window actions. Double Ctrl+A sends a literal Ctrl+A.
   Prefix+Shift+1-9 jumps to workspace 1-9 and prefix+( / ) cycles workspaces;
-  prefix+Shift+J/K cycles agents. Prefix+Alt+1-9 focuses agent rows only on
-  hosts whose Hyprland modifier isn't ALT (framework_desktop); elsewhere
-  Hyprland owns Alt+1-9. Brightness is on the XF86MonBrightness keys, not
+  prefix+Shift+J/K cycles agents; there is no prefix+Alt+1-9 agent focus because
+  Hyprland's ALT modifier owns Alt+1-9. Brightness is on the XF86MonBrightness keys, not
   mod+Shift+J/K (those resize windows).
   Background agent toasts go through the system notifier (dunst). Agent-state
   integrations (pi, claude, codex, copilot) are installed imperatively with
@@ -215,12 +214,13 @@ port 9090).
 **Desktop**: Hyprland (Wayland) built from the `hyprland` flake input,
 `xwayland.enable = true`; pipewire audio stack; `xdg.portal.enable`;
 `WLR_NO_HARDWARE_CURSORS=1` and `NIXOS_OZONE_WL=1` session vars.
-This host's `home.nix` overrides `hyprland.modifier` to `SUPER` and
-`hyprland.monitors.fallbackMode` to `highres`; other hosts keep the shared
-`ALT`/`highrr` defaults. The explicit primary DP-4 rule stays at 2560x1440/120 Hz.
+Hyprland's main modifier (`hyprland.modifier`) is the shared `ALT` default on
+all hosts (unified 2026-11-05; this host previously overrode it to SUPER). This host's `home.nix`
+overrides `hyprland.monitors.fallbackMode` to `highres`; other hosts keep the
+shared `highrr` default. The explicit primary DP-4 rule stays at 2560x1440/120 Hz.
 Automatic display selection prioritizes resolution here, so the secondary DP-1
 uses its full 1920x1080 at 60 Hz instead of a lower-resolution 75 Hz mode.
-`Super+0` opens a Kitty scratchpad attached to the persistent `jira-scratchpad`
+`Alt+0` opens a Kitty scratchpad attached to the persistent `jira-scratchpad`
 tmux session, starting `./target/release/jira-tui` in `~/Other/jira-tui` on first
 use. Other hosts retain the calendar-and-shell scratchpad.
 GTK uses Stylix's `adw-gtk3` theme with this host's Autumn Light palette derived

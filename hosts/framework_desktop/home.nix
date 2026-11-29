@@ -24,7 +24,6 @@ in
   ];
 
   hyprland = {
-    modifier = "SUPER";
     monitors.fallbackMode = "highres";
     scratchpadCommand = lib.escapeShellArgs [
       "${config.programs.tmux.package}/bin/tmux"
