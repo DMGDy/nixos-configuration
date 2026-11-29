@@ -35,6 +35,16 @@
           '';
         };
 
+        # Build-specific unfurl pages must be server-rendered: preview crawlers
+        # do not run app.js. Snapshots/images remain on the intranet; no external
+        # publishing or proxying of the secret-bearing /internal endpoints.
+        locations."= /build-share" = {
+          proxyPass = "http://127.0.0.1:8000";
+          extraConfig = "proxy_read_timeout 75s;";
+        };
+        locations."^~ /build-share/".proxyPass = "http://127.0.0.1:8000";
+        locations."^~ /share/build/".proxyPass = "http://127.0.0.1:8000";
+
         # Block hidden files (like .git)
         locations."~ /\\.".extraConfig = ''
           deny all;

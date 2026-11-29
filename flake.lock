@@ -101,6 +101,26 @@
         "type": "github"
       }
     },
+    "build-diff": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795556046,
+        "narHash": "sha256-tH13+k3R5dg6plj/aM4306CB7l3ACYYKFGbdJoX0Jn0=",
+        "ref": "refs/heads/master",
+        "rev": "5bfdc62110fd4fb906577dc048099ef004b0dd87",
+        "revCount": 158,
+        "type": "git",
+        "url": "ssh://git@bitbucket.resideo.com/~276733/build-diff.git"
+      },
+      "original": {
+        "type": "git",
+        "url": "ssh://git@bitbucket.resideo.com/~276733/build-diff.git"
+      }
+    },
     "epic-bar-rs": {
       "inputs": {
         "flake-compat": "flake-compat",
@@ -762,6 +782,7 @@
     },
     "root": {
       "inputs": {
+        "build-diff": "build-diff",
         "epic-bar-rs": "epic-bar-rs",
         "herdr-layouts": "herdr-layouts",
         "home-manager": "home-manager",

@@ -23,6 +23,7 @@
     ../../modules/nixos/ollama.nix
     ../../modules/nixos/tomcat.nix
     ../../modules/nixos/nix-builder.nix
+    ../../modules/nixos/build-diff.nix
   ];
 
   systemd.tmpfiles.rules = 

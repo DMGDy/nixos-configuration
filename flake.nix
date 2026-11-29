@@ -30,6 +30,11 @@
       url = "github:liff/waveforms-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # build-diff web service; its NixOS module runs it on framework_desktop
+    build-diff = {
+      url = "git+ssh://git@bitbucket.resideo.com/~276733/build-diff.git";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
   outputs = { self, nixpkgs, ... }@inputs: 
   let 
