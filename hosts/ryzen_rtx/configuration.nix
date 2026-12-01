@@ -137,6 +137,9 @@
   };
   home-manager = {
     extraSpecialArgs = { inherit inputs; };
+    # Rename pre-existing unmanaged files (e.g. a stale ~/.config/kitty/kitty.conf)
+    # to *.hm-backup instead of failing home-manager-dylandy.service.
+    backupFileExtension = "hm-backup";
     users = {
       dylandy = import ./home.nix { username = "dylandy"; };
     };
