@@ -108,11 +108,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795556046,
-        "narHash": "sha256-tH13+k3R5dg6plj/aM4306CB7l3ACYYKFGbdJoX0Jn0=",
+        "lastModified": 1796143372,
+        "narHash": "sha256-O9HT/OMIxkpbo2QgQ6K7AL3OH+k8Zn/KjTzVQZbDRDQ=",
         "ref": "refs/heads/master",
-        "rev": "5bfdc62110fd4fb906577dc048099ef004b0dd87",
-        "revCount": 158,
+        "rev": "ba74f848cadb3a885526d6414ffb0dab4e117ff3",
+        "revCount": 159,
         "type": "git",
         "url": "ssh://git@bitbucket.resideo.com/~276733/build-diff.git"
       },
@@ -287,11 +287,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795618997,
-        "narHash": "sha256-d9Osol//t6hqeo1xlspsYMbhTJK507h6t0EmPyF5Db0=",
+        "lastModified": 1796066311,
+        "narHash": "sha256-eJpMNE/0ncEv/deNrr8wxhF4E/LZqHeDFDOkumUoR8c=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "6a13737c0ed27c7c285f59e3be423ed972aa605f",
+        "rev": "84b10ba48b25ae0e8a87867684e5f025f550db58",
         "type": "github"
       },
       "original": {
@@ -683,11 +683,11 @@
     },
     "nixpkgs_4": {
       "locked": {
-        "lastModified": 1795234589,
-        "narHash": "sha256-f/VVvxf5RsQgWVhUtefoca5ktVg0DA2bnkMOcmSnozo=",
+        "lastModified": 1795911899,
+        "narHash": "sha256-OKvZpNQnLc24N/vuklyiHDYmFT4ZQRb5b3Rovh1/Hkg=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "2786a2a72088ecf32aea5b3ec52099e6a7cff78f",
+        "rev": "e713fda5ec9fad59317d86214b1ee646a11896ea",
         "type": "github"
       },
       "original": {
