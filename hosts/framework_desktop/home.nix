@@ -21,6 +21,7 @@ in
     ../../modules/home-manager/kitty.nix
     ../../modules/home-manager/fzf-tab.nix
     ../../modules/home-manager/pi.nix
+    ../../modules/home-manager/opencode.nix
   ];
 
   hyprland = {

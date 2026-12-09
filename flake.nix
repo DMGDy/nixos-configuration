@@ -17,6 +17,11 @@
     nixvim = {
       url = "github:nix-community/nixvim";
     };
+    # The 2.5.0 lock includes upstream's dependency hash fix (anomalyco/opencode#66375).
+    opencode = {
+      url = "github:anomalyco/opencode";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     nix-environments.url = "github:nix-community/nix-environments";
     # epic status bar i made
     epic-bar-rs.url = "github:DMGDy/epic-bar-rs";

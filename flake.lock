@@ -758,6 +758,26 @@
         "type": "github"
       }
     },
+    "opencode": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796840676,
+        "narHash": "sha256-Uq5DrYyUkU5ptXzNB3tc1xI7KHoJqT5jZSHZdnXQFjc=",
+        "owner": "anomalyco",
+        "repo": "opencode",
+        "rev": "18e0225df1685d6492dc94998bbef57c4b8be10c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "anomalyco",
+        "repo": "opencode",
+        "type": "github"
+      }
+    },
     "pre-commit-hooks": {
       "inputs": {
         "flake-compat": "flake-compat_2",
@@ -790,6 +810,7 @@
         "nix-environments": "nix-environments",
         "nixpkgs": "nixpkgs_4",
         "nixvim": "nixvim",
+        "opencode": "opencode",
         "stylix": "stylix",
         "waveforms": "waveforms"
       }

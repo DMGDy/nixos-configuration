@@ -328,6 +328,7 @@ environment.systemPackages = with pkgs; [
   p4
   universal-ctags
   acli
+  inputs.opencode.packages.${pkgs.stdenv.hostPlatform.system}.opencode
 ];
 
 programs.hyprland = {
