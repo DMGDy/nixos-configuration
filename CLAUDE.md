@@ -64,7 +64,9 @@ All 3 hosts import `inputs.home-manager.nixosModules.default` and
   keybindings (`zsh-vi-mode`), and `fzf`/`fzf-tab` integration; configured in
   home.nix per host (currently duplicated, not yet its own module for this
   host — check `modules/home-manager/zsh.nix` before duplicating further).
-- Rebuild/switch alias: `nix-reflake <hostname>` → `sudo nixos-rebuild switch --flake .#<hostname>`.
+- Rebuild/switch alias: `nix-reflake <hostname>` → `sudo nixos-rebuild switch --flake .#<hostname>`
+  (framework_desktop: `nixos-rebuild switch --flake .#<hostname> --use-remote-sudo`,
+  so the build-diff input is fetched over SSH as dylandy, not root).
 - `system.stateVersion` / `home.stateVersion` = `24.05` — do not bump without
   a deliberate decision (this is NOT the NixOS release version to track).
 - **Status-bar styling**: `modules/home-manager/tmux.nix` uses native tmux styles

@@ -114,7 +114,9 @@ in
       ipa="ip -brief -4 a";
       ls = "ls --color=auto";
       shutdown = "sudo shutdown -h now";
-      nix-reflake= "nix-reflake() { sudo nixos-rebuild switch --flake .#$1 };nix-reflake";
+      # Fetch and build as dylandy (SSH keys for the build-diff input on
+      # Bitbucket); sudo is only used to activate.
+      nix-reflake= "nix-reflake() { nixos-rebuild switch --flake .#$1 --use-remote-sudo };nix-reflake";
       yoctobuilder = "docker run -it --rm --dns 10.94.2.200 --dns 10.86.2.200 --dns-search ds.resideo.com --dns-search resideo.com -v $PWD:/home/worker/building -v $HOME/.ssh:/home/worker/.ssh -v /var/www/html:/var/www/html gop-docker-stable-local.artifactory.softwaretools.resideo.com/yoctobuilder:22.04.11";
     };
 

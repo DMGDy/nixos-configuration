@@ -108,11 +108,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796143372,
-        "narHash": "sha256-O9HT/OMIxkpbo2QgQ6K7AL3OH+k8Zn/KjTzVQZbDRDQ=",
+        "lastModified": 1796762499,
+        "narHash": "sha256-5aBi/LzBHPJKRAml9eSnKb1eNRARjw8CAnnswl1pEQc=",
         "ref": "refs/heads/master",
-        "rev": "ba74f848cadb3a885526d6414ffb0dab4e117ff3",
-        "revCount": 159,
+        "rev": "8e1fed3c72f359a8377400acddfa716e477a43a7",
+        "revCount": 160,
         "type": "git",
         "url": "ssh://git@bitbucket.resideo.com/~276733/build-diff.git"
       },
