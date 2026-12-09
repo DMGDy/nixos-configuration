@@ -2,8 +2,11 @@
 
 let
   darkTheme = config.stylix.polarity == "dark";
+  palette = config.palette.colors;
 in
 {
+  imports = [ ./palette.nix ];
+
   stylix = {
     enable = true;
     autoEnable = false;
@@ -66,7 +69,7 @@ in
     };
   };
 
-  # Explicit Autumn colors keep notifications aligned with Kitty and Epic Bar.
+  # Notification colors come from the selected palette (Kitty, Epic Bar).
   services.dunst = {
     enable = true;
     iconTheme = {
@@ -89,25 +92,25 @@ in
         horizontal_padding = 15;
         icon_position = "left";
         max_icon_size = 64;
-        separator_color = "#d9c5b9";
+        separator_color = palette.border;
       };
       urgency_low = {
-        background = "#fffaf7";
-        foreground = "#634034";
-        frame_color = "#d9c5b9";
-        highlight = "#634034";
+        background = palette.background;
+        foreground = palette.color8;
+        frame_color = palette.border;
+        highlight = palette.color8;
         timeout = 5;
       };
       urgency_normal = {
-        background = "#fffaf7";
-        foreground = "#38231e";
-        frame_color = "#c57339";
-        highlight = "#8c1612";
+        background = palette.background;
+        foreground = palette.foreground;
+        frame_color = palette.accent2;
+        highlight = palette.cursor;
         timeout = 10;
       };
       urgency_critical = {
-        background = "#f4d3c7";
-        foreground = "#38231e";
+        background = palette.critical_background;
+        foreground = palette.foreground;
         frame_color = "#dc2626";
         highlight = "#dc2626";
         timeout = 0;

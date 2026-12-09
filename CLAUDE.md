@@ -69,8 +69,16 @@ All 3 hosts import `inputs.home-manager.nixosModules.default` and
   so the build-diff input is fetched over SSH as dylandy, not root).
 - `system.stateVersion` / `home.stateVersion` = `24.05` — do not bump without
   a deliberate decision (this is NOT the NixOS release version to track).
+- **Desktop palette**: `modules/home-manager/palette.nix` selects a palette from
+  `modules/home-manager/palettes/` with `palette.name` (default `autumn-light`;
+  framework_desktop uses `winter-light`). Kitty, tmux, Herdr's `terminal` theme,
+  Hyprland borders/shadows, Fuzzel, Dunst, Stylix (via Kitty) and Epic Bar read
+  it; Epic Bar reuses its `autumn-light.css` with `@define-color` overrides for
+  other palettes. Add a palette by creating a file there with the same keys.
+  ryzen_rtx's Autumn Dark is still a direct override in its `home.nix`, and the
+  herdr-app GUI themes (herdr-layouts repo) are separate.
 - **Status-bar styling**: `modules/home-manager/tmux.nix` uses native tmux styles
-  derived from Kitty's Autumn Light palette. Active windows have peach fill
+  derived from Kitty's palette (Autumn Light by default). Active windows have peach fill
   and red underlined text; inactive entries use full-contrast secondary brown.
   The right side retains directory, hostname, and prefix/zoom indicators,
   without duplicate desktop clocks or system metrics.
@@ -224,8 +232,9 @@ uses its full 1920x1080 at 60 Hz instead of a lower-resolution 75 Hz mode.
 `Alt+0` opens a Kitty scratchpad attached to the persistent `jira-scratchpad`
 tmux session, starting `./target/release/jira-tui` in `~/Other/jira-tui` on first
 use. Other hosts retain the calendar-and-shell scratchpad.
-GTK uses Stylix's `adw-gtk3` theme with this host's Autumn Light palette derived
-from Kitty, `Papirus-Light` icons, and a `prefer-light` system appearance.
+GTK uses Stylix's `adw-gtk3` theme with this host's Winter Light palette derived
+from Kitty (Autumn Light until 2026-12-01; set `palette.name = "autumn-light"` to
+return), `Papirus-Light` icons, and a `prefer-light` system appearance.
 GTK 3/4 dark-mode preferences follow each host's Stylix polarity; the home
 desktop's explicit Autumn Dark override remains unchanged.
 

@@ -40,8 +40,13 @@ let
           done
     fi
   '';
+  # Hyprland's rgb()/rgba() take hex digits without the leading #.
+  hex = color: builtins.substring 1 6 color;
+  palette = config.palette.colors;
 in
 {
+  imports = [ ./palette.nix ];
+
   options.hyprland.modifier = lib.mkOption {
     type = lib.types.str;
     default = "ALT";
@@ -105,10 +110,10 @@ in
           border_size = 2;
           col = {
             active_border = {
-              colors = [ "rgb(8c1612)" "rgb(c57339)" ];
+              colors = [ "rgb(${hex palette.active_border_color})" "rgb(${hex palette.accent2})" ];
               angle = 45;
             };
-            inactive_border = "rgb(d9c5b9)";
+            inactive_border = "rgb(${hex palette.border})";
           };
         };
         master = {
@@ -123,8 +128,8 @@ in
             enabled = true;
             range = 16;
             render_power = 3;
-            color = "rgba(38231e30)";
-            color_inactive = "rgba(38231e1a)";
+            color = "rgba(${hex palette.foreground}30)";
+            color_inactive = "rgba(${hex palette.foreground}1a)";
             offset = [ 0 3 ];
           };
           blur = {

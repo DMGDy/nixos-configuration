@@ -1,6 +1,13 @@
-{ ... }:
+{ config, ... }:
 
+let
+  c = config.palette.colors;
+  # Fuzzel wants rrggbbaa without the leading #.
+  f = color: "${builtins.substring 1 6 color}ff";
+in
 {
+  imports = [ ./palette.nix ];
+
   programs.fuzzel = {
     enable = true;
     settings = {
@@ -26,17 +33,17 @@
         placeholder = "Apps and commands";
       };
       colors = {
-        background = "fffaf7ff";
-        text = "38231eff";
-        prompt = "8c1612ff";
-        placeholder = "634034ff";
-        input = "38231eff";
-        match = "8c1612ff";
-        selection = "e6bca9ff";
-        selection-text = "38231eff";
-        selection-match = "8c1612ff";
-        counter = "634034ff";
-        border = "8c1612ff";
+        background = f c.background;
+        text = f c.foreground;
+        prompt = f c.cursor;
+        placeholder = f c.color8;
+        input = f c.foreground;
+        match = f c.cursor;
+        selection = f c.selection_background;
+        selection-text = f c.foreground;
+        selection-match = f c.cursor;
+        counter = f c.color8;
+        border = f c.active_border_color;
       };
       border = {
         width = 2;

@@ -35,6 +35,9 @@ in
   };
 
   stylix.enable = true;
+  # Winter Light desktop palette (modules/home-manager/palettes/); set
+  # "autumn-light" to return to the previous Autumn theme.
+  palette.name = "winter-light";
   stylix.polarity = lib.mkForce "light";
   stylix.base16Scheme = lib.mkForce (lib.mapAttrs (_: lib.removePrefix "#") {
     base00 = colors.background;
@@ -46,7 +49,7 @@ in
     base06 = colors.color7;
     base07 = colors.color15;
     base08 = colors.color1;
-    base09 = "#c57339";
+    base09 = config.palette.colors.accent2;
     base0A = colors.color3;
     base0B = colors.color2;
     base0C = colors.color6;
