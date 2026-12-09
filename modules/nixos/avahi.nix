@@ -6,19 +6,20 @@
     nssmdns4 = true;
     nssmdns6 = true;
     wideArea = false;
-    publish = {
-      enable = true;
-      hinfo = true;
-      workstation = true;
-      userServices = true;
-      domain = true;
-      addresses = true;
+    settings = {
+      server = {
+        host-name = "epic-nixos";
+        allow-interfaces = [ "enp191s0" "enp196s0f0u2u1" ];
+      };
+      publish = {
+        disable-publishing = false;
+        disable-user-service-publishing = false;
+        publish-addresses = true;
+        publish-domain = true;
+        publish-hinfo = true;
+        publish-workstation = true;
+      };
     };
-    hostName = "epic-nixos";
-    allowInterfaces = [
-      "enp191s0"
-      "enp196s0f0u2u1"
-    ];
   };
 
   # Publish additional hostname alias "fileserver.local"

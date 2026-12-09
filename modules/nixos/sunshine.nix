@@ -51,11 +51,11 @@
     enable = true;
     nssmdns4 = true;
     nssmdns6 = true;
-    publish = {
-      enable = true;
-      addresses = true;
-      workstation = true;
-      userServices = true;  # Important!
+    settings.publish = {
+      disable-publishing = false;
+      disable-user-service-publishing = false; # Let Sunshine advertise its service.
+      publish-addresses = true;
+      publish-workstation = true;
     };
   };
 

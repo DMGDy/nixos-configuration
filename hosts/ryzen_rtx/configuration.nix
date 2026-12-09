@@ -179,7 +179,6 @@
       support32Bit = true;
     };
     pulse.enable = true;
-    jack.enable = true;
     wireplumber.enable = true;
   };
 
@@ -207,4 +206,3 @@
   system.stateVersion = "24.05"; # Did you read the comment?
 
 }
-

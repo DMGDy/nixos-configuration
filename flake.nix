@@ -10,7 +10,9 @@
     };
 
     stylix = {
-      url = "github:danth/stylix";
+      # Use the 27.05 commit from nix-community/stylix#2570 until it lands.
+      # The next commit in the PR both defines and removes the Cavalier target.
+      url = "github:nix-community/stylix/8e0f79f88cd6d22f116f5db14eae82e67725872d";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     

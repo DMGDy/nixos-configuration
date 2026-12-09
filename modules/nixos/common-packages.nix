@@ -18,6 +18,7 @@
     dunst
     eww
     pipewire
+    pipewire.jack # Run JACK clients with pw-jack.
     rtkit
     firefox
     gtk3
