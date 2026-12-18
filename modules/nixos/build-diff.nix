@@ -38,7 +38,8 @@ in
     extraPath = [ pkgs.acli ];
     ask = {
       enable = true;
-      model = "claude-opus-5.5";
+      model = "gpt-6.2-astra";
+      effort = "medium";
       web.enable = true; # internal sources first; controlled public HTTPS fallback
       # SecurityApp is used for multiple programs; make the ambiguity explicit.
       source.repositories = {
