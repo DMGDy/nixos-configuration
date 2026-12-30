@@ -1,0 +1,88 @@
+--- a/tui.js
++++ b/tui.js
+@@ -315,8 +315,9 @@
+ var MIN_COLUMNS_FOR_STRIP = 40;
+-var PET_COLUMNS = 5;
++var PET_SCALE = @scale@;
++var PET_COLUMNS = 5 * PET_SCALE;
+ var ROOMIER_SIDE_ODDS = 0.65;
+ var WALK_SPEED = 4;
+ var CHASE_SPEED = 11;
+ var MAX_STEP_MS = 500;
+-var BALL_COLUMNS = 1;
++var BALL_COLUMNS = PET_SCALE;
+ var CATCH_DISTANCE = PET_COLUMNS / 2;
+@@ -564,5 +565,5 @@
+         id: p.id,
+         kind: p.kind,
+-        column: clamp(Math.round(p.x), 0, Math.max(0, world.columns - petArt.box.columns)),
++        column: clamp(Math.round(p.x), 0, maxX(world.columns)),
+         pose,
+         frame: Math.floor(elapsedS * fps) % Math.max(1, count),
+@@ -572,3 +573,3 @@
+     ball: world.ball ? {
+-      column: clamp(Math.round(world.ball.x), 0, world.columns - 1),
++      column: clamp(Math.round(world.ball.x), 0, ballMaxX(world.columns)),
+       row: world.ball.height >= 0.5 ? 1 : 0
+@@ -1089,6 +1090,6 @@
+       column: p.column,
+-      columns: box.columns,
++      columns: box.columns * PET_SCALE,
+       top: 0,
+-      rows: box.rows,
++      rows: box.rows * PET_SCALE,
+       file: framePath(p.kind, p.pose, p.facing, p.frame)
+     };
+@@ -1098,7 +1099,7 @@
+       id: "ball",
+       column: scene.ball.column,
+-      columns: 1,
+-      top: scene.ball.row === 1 ? 0 : 1,
+-      rows: 1,
++      columns: BALL_COLUMNS,
++      top: scene.ball.row === 1 ? 0 : STRIP_ROWS - PET_SCALE,
++      rows: PET_SCALE,
+       file: BALL_PATH
+     }
+@@ -1262,3 +1263,3 @@
+ // ../../packages/core/src/drawing.ts
+-var STRIP_ROWS = 2;
++var STRIP_ROWS = 2 * PET_SCALE;
+ var isSingle = (group) => group.items.length === 1;
+@@ -1660,3 +1661,3 @@
+               _$setProp(_el$3, "position", "absolute");
+-              _$setProp(_el$4, "protocol", "kitty");
++              _$effect((prev) => _$setProp(_el$4, "protocol", props.protocol, prev));
+               _$effect((_p$) => {
+@@ -1805,25 +1806,11 @@
+     const dispose = context.ui.slot({
+       append: "app",
+-      render: () => _$createComponent3(Show, {
+-        get when() {
+-          return kitty();
+-        },
+-        get fallback() {
+-          return _$createComponent3(Strip, {
+-            runtime,
+-            art: ART,
+-            frame
+-          });
+-        },
+-        get children() {
+-          return _$createComponent3(PictureStrip, {
+-            runtime,
+-            art: ART,
+-            frame,
+-            images,
+-            background,
+-            dimmed: dialogOpen
+-          });
++      // Render the same sprite at the requested size in Kitty or as colored cells.
++      // The upstream text fallback has only two hand-drawn rows.
++      render: () => _$createComponent3(PictureStrip, {
++        runtime, art: ART, frame, images, background, dimmed: dialogOpen,
++        get protocol() {
++          return kitty() ? "kitty" : "blocks";
+         }
+       })
+     });

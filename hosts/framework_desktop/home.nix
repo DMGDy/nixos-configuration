@@ -24,6 +24,8 @@ in
     ../../modules/home-manager/opencode.nix
   ];
 
+  programs.opencode.agentPets.scale = 2;
+
   hyprland = {
     monitors.fallbackMode = "highres";
     scratchpadCommand = lib.escapeShellArgs [
