@@ -28,6 +28,13 @@ in
     group = "users";
     publicUrl = "http://build-diff.resideo.com";
     dataDir = "/var/www/html"; # cache.db, ask.db, AllProjects, distros.txt, build-diff_logs
+    adminActivity = {
+      enable = true;
+      virtualHost = "fileserver.local";
+      ownerId = 2794005343568078;
+      localAddresses = [ "158.100.89.109" ]; # exact office address of this workstation
+      reportScript = "${home}/Other/build-diff/scripts/build-diff-activity.py";
+    };
     deltaScript = "${home}/Other/generate_static_delta/generate_static_delta.py";
     deltaOutputDir = "${home}/Other/generate_static_delta";
     ostreeRepo = "/var/www/html/ostree_repo";
@@ -50,5 +57,22 @@ in
       copilotHome = "${home}/.local/share/build-diff/copilot-home";
       jiraTokenFile = "${home}/.secrets/jira";
     };
+  };
+
+  # Only tailscale0/loopback can deliver tailnet sources to the HTTP listeners.
+  # Only packets addressed to this host's web ports are affected.
+  networking.firewall = let
+    guard = install: tool: net: let
+      # Locally originated clients (including our own tailnet address) are LOCAL.
+      match = "! -i tailscale0 -s ${net} -m addrtype ! --src-type LOCAL --dst-type LOCAL -p tcp -m multiport --dports 80,8080 -j DROP";
+    in if install then ''
+      ${tool} -w -t raw -C PREROUTING ${match} 2>/dev/null || ${tool} -w -t raw -I PREROUTING ${match}
+    '' else ''
+      if ${tool} -w -t raw -C PREROUTING ${match} 2>/dev/null; then ${tool} -w -t raw -D PREROUTING ${match}; fi
+    '';
+    guards = install: guard install "iptables" "100.64.0.0/10" + guard install "ip6tables" "fd7a:115c:a1e0::/48";
+  in {
+    extraCommands = guards true;
+    extraStopCommands = guards false;
   };
 }
